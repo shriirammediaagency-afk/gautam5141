@@ -1,106 +1,219 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Basic -->
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Master the Market – Beginner's Guide</title>
-  <meta name="description" content="100% free stock market education. Learn chart reading, technical analysis, and risk management. No buy/sell tips. For learning purpose only.">
-  <link rel="canonical" href="https://example.com/">
-
-  <!-- Performance -->
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&display=swap" rel="stylesheet">
-
-  <!-- Favicons (optional) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Master the Market – Beginner's Guide">
-  <meta property="og:description" content="Learn charts & risk management. No buy/sell tips. 100% educational.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://example.com/">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1600&auto=format&fit=crop">
-
-  <!-- Minimal CSS (inline for speed) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAUTAM JHA - Nifty • BankNifty • Options</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root{
-      --bg1:#0c0c1d;
-      --bg2:#1a1a2b;
-      --brand: #00f0ff;
-      --brand-2:#00f0ff;
-      --text:#ffffff;
-      --muted:#b5b5c3;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    *{box-sizing:border-box}
-    html,body{margin:0;padding:0}
-    body{
-      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      color:var(--text);
-      background:
-        linear-gradient(135deg, rgba(0,0,0,.45), rgba(0,0,0,.45)),
-        url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1600&auto=format&fit=crop') no-repeat center/cover fixed;
-      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
-      min-height:100vh;
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0b1120;
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 14px;
     }
-    .container{
-      max-width:520px; margin:0 auto; padding:24px 18px; text-align:center; min-height:100vh; display:flex; flex-direction:column; justify-content:center;
-      backdrop-filter: saturate(130%);
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background-color: #161f33;
+      border: 1px solid #26334d;
+      border-radius: 22px;
+      padding: 36px 24px 32px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
-    .badge{display:inline-block; font-size:.78rem; padding:6px 10px; border:1px solid #2a2a3a; border-radius:999px; color:#d6eaff; background:rgba(0,240,255,.08); margin-bottom:14px}
-    h1{font-size:1.9rem; line-height:1.2; margin:6px 0 10px; background:linear-gradient(90deg,var(--brand-2),var(--brand)); -webkit-background-clip:text; background-clip:text; color:transparent;}
-    .sub{font-size:1rem; color:var(--muted); margin:0 auto 16px; max-width:36ch}
-    .pill{
-      display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; background:rgba(0,255,153,.07); border:1px dashed rgba(0,255,153,.35); color:#d8ffe9; font-size:.9rem; margin:6px 0 18px;
+
+    .avatar-wrap {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      padding: 3px;
+      background-color: #ffd000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    ul.bullets{list-style:none; padding:0; margin:0 0 18px}
-    ul.bullets li{margin:8px 0; color:#e9eef9}
-    .cta{
-      display:inline-block; text-decoration:none; background:var(--brand); color:#041b14; padding:14px 18px; font-weight:700; border-radius:12px; box-shadow:0 0 0 0 rgba(0,255,153,.6); transform:translateZ(0);
-      transition:transform .15s ease;
-      animation:pulse 1.6s infinite;
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: #0b1120;
+      display: block;
     }
-    .cta:active{transform:scale(.98)}
-    @keyframes pulse{
-      0%{box-shadow:0 0 0 0 rgba(0,255,153,.55)}
-      70%{box-shadow:0 0 0 20px rgba(0,255,153,0)}
-      100%{box-shadow:0 0 0 0 rgba(0,255,153,0)}
+
+    .title {
+      font-size: 30px;
+      font-weight: 800;
+      color: #ffd000;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
     }
-    .fineprint{font-size:.86rem; color:var(--muted); margin:18px auto 0; max-width:44ch}
-    .disclaimer{font-size:.78rem; color:#9aa4b2; margin:18px auto 0; max-width:50ch}
-    .safe{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px; color:#a1ffd6; font-size:.9rem}
-    .shield{width:18px; height:18px; display:inline-block; border-radius:4px; background:linear-gradient(135deg,#0df,#0f9)}
-    footer{opacity:.8; margin-top:22px; font-size:.78rem; color:#9aa4b2}
+
+    .subtitle {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .desc {
+      font-size: 16px;
+      font-weight: 400;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+    }
+
+    .cta-btn {
+      display: block;
+      width: 100%;
+      background-color: #00d15b;
+      color: #051b0e;
+      font-size: 17px;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 18px 14px;
+      border-radius: 14px;
+      letter-spacing: 0.3px;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+      box-shadow: 0 6px 20px rgba(0, 209, 91, 0.25);
+    }
+
+    .cta-btn:hover {
+      background-color: #00e664;
+      transform: translateY(-2px);
+    }
+
+    .cta-btn:active {
+      transform: translateY(0);
+    }
+
+    .trust-box {
+      margin: 22px 0 24px;
+      background-color: #0b3332;
+      border: 1px solid #16524e;
+      border-radius: 14px;
+      padding: 18px 16px;
+      font-size: 16.5px;
+      font-weight: 500;
+      line-height: 1.75;
+      color: #f1f5f9;
+    }
+
+    .features {
+      text-align: left;
+      margin: 0 auto 28px;
+      padding-left: 6px;
+      list-style: none;
+    }
+
+    .features li {
+      font-size: 17px;
+      font-weight: 500;
+      color: #f8fafc;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .features li:last-child {
+      margin-bottom: 0;
+    }
+
+    .check {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .closing-soon {
+      font-size: 16.5px;
+      font-weight: 500;
+      color: #fbbf24;
+    }
+
+    .limited {
+      font-size: 15.5px;
+      font-weight: 400;
+      color: #cbd5e1;
+    }
+
+    .disclaimer {
+      font-size: 14px;
+      font-weight: 400;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
   </style>
 </head>
 <body>
-  <main class="container">
-    <span class="badge">100% Educational • Policy Safe</span>
-    <h1>Master the Market – Beginner's Guide</h1>
-    <p class="sub">Master the basics with beginner-friendly lessons</p>
 
-    <div class="pill">🚫 No Buy/Sell Tips • ✅ For Learning Purpose Only</div>
+  <main class="card">
+    <div class="avatar-wrap">
+      <!-- Yahan src="..." mein apni image URL ya path replace karein -->
+      <img 
+        src="Gautam.jpg" 
+        alt="Gautam Jha Profile" 
+        class="avatar" 
+      />
+    </div>
 
-    <ul class="bullets" aria-label="What you'll learn">
-      <li>• Chart basics & risk rules (no return promises)</li>
-      <li>• How to read trends without speculation</li>
-      <li>• Market discipline & common mistakes</li>
+    <h1 class="title">GAUTAM JHA</h1>
+    <p class="subtitle">NIFTY &bull; BANKNIFTY &bull; OPTIONS</p>
+    <p class="desc">Daily Intraday Trading Signals &amp; Analysis</p>
+
+    <a href="https://t.me/+__GiFpcaOVZmNzY1" target="_blank" rel="noopener noreferrer" class="cta-btn">
+      JOIN NOW FOR FREE TELEGRAM
+    </a>
+
+    <div class="trust-box">
+      <div>&#10004; Trusted by 5,000+ Traders</div>
+      <div>&#10004; Daily Consistent Setups</div>
+    </div>
+
+    <ul class="features">
+      <li><span class="check">&#10004;</span> 5&ndash;7 High Probability Trades</li>
+      <li><span class="check">&#10004;</span> Exact Entry, SL &amp; Target</li>
+      <li><span class="check">&#10004;</span> Beginner Friendly Guidance</li>
+      <li><span class="check">&#10004;</span> Live Market Updates</li>
     </ul>
 
-    <!-- CTA goes to a page-specific bridge -->
-    <a class="cta" href="bridge-lp77.html" rel="nofollow">Start Learning</a>
+    <a href="https://t.me/+__GiFpcaOVZmNzY1" target="_blank" rel="noopener noreferrer" class="cta-btn">
+      JOIN NOW FOR FREE TELEGRAM
+    </a>
 
-    <div class="safe"><span class="shield" aria-hidden="true"></span> Ad Policy Friendly Content</div>
-
-    <p class="fineprint">We focus on concepts & frameworks suitable for beginners.</p>
-    <p class="disclaimer"><em>This website is for educational purposes only. We do not provide investment, trading, or financial advice.</em></p>
-
-    <footer>© <span id="y"></span> Market Basics Learning Hub</footer>
+    <div class="footer-note">
+      <div class="closing-soon">&#9203; Free Access Closing Soon</div>
+      <div class="limited">&#128200; Limited Seats &bull; Active Community</div>
+      <div class="disclaimer">&#9888; Market investments are subject to risk</div>
+    </div>
   </main>
 
-  <script>
-    document.getElementById('y').textContent = new Date().getFullYear();
-  </script>
 </body>
 </html>
