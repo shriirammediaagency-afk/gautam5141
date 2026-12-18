@@ -21,6 +21,57 @@
       justify-content: center;
       align-items: center;
       padding: 20px 14px;
+      overflow-x: hidden;
+    }
+
+    /* Card entrance animation */
+    @keyframes cardFadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Avatar golden glow pulse */
+    @keyframes avatarGlow {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(255, 208, 0, 0.35), 0 0 24px rgba(255, 208, 0, 0.15);
+      }
+      50% {
+        box-shadow: 0 0 22px rgba(255, 208, 0, 0.7), 0 0 40px rgba(255, 208, 0, 0.35);
+      }
+    }
+
+    /* Button pulse animation */
+    @keyframes btnPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 6px 20px rgba(0, 209, 91, 0.3);
+      }
+      50% {
+        transform: scale(1.03);
+        box-shadow: 0 10px 28px rgba(0, 209, 91, 0.55);
+      }
+    }
+
+    /* Button light shine sweep */
+    @keyframes shineSweep {
+      0% {
+        left: -100%;
+      }
+      40%, 100% {
+        left: 150%;
+      }
+    }
+
+    /* Blink animation for Closing Soon */
+    @keyframes softBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
     }
 
     .card {
@@ -29,9 +80,10 @@
       background-color: #161f33;
       border: 1px solid #26334d;
       border-radius: 22px;
-      padding: 36px 24px 32px;
+      padding: 36px 24px 28px;
       text-align: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      animation: cardFadeUp 0.7s ease-out forwards;
     }
 
     .avatar-wrap {
@@ -44,6 +96,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      animation: avatarGlow 2.4s ease-in-out infinite;
     }
 
     .avatar {
@@ -81,6 +134,8 @@
     }
 
     .cta-btn {
+      position: relative;
+      overflow: hidden;
       display: block;
       width: 100%;
       background-color: #00d15b;
@@ -91,17 +146,34 @@
       padding: 18px 14px;
       border-radius: 14px;
       letter-spacing: 0.3px;
-      transition: transform 0.15s ease, background-color 0.2s ease;
-      box-shadow: 0 6px 20px rgba(0, 209, 91, 0.25);
+      transition: background-color 0.2s ease;
+      animation: btnPulse 1.8s ease-in-out infinite;
+    }
+
+    .cta-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.45),
+        transparent
+      );
+      animation: shineSweep 2.6s ease-in-out infinite;
     }
 
     .cta-btn:hover {
       background-color: #00e664;
-      transform: translateY(-2px);
+      animation-play-state: paused;
+      transform: scale(1.04);
     }
 
     .cta-btn:active {
-      transform: translateY(0);
+      transform: scale(0.98);
     }
 
     .trust-box {
@@ -131,7 +203,15 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      opacity: 0;
+      transform: translateX(-12px);
+      animation: cardFadeUp 0.5s ease-out forwards;
     }
+
+    .features li:nth-child(1) { animation-delay: 0.2s; }
+    .features li:nth-child(2) { animation-delay: 0.35s; }
+    .features li:nth-child(3) { animation-delay: 0.5s; }
+    .features li:nth-child(4) { animation-delay: 0.65s; }
 
     .features li:last-child {
       margin-bottom: 0;
@@ -156,6 +236,7 @@
       font-size: 16.5px;
       font-weight: 500;
       color: #fbbf24;
+      animation: softBlink 1.5s ease-in-out infinite;
     }
 
     .limited {
@@ -170,6 +251,16 @@
       color: #94a3b8;
       margin-top: 2px;
     }
+
+    .meta-disclaimer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #26334d;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #64748b;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -178,7 +269,7 @@
     <div class="avatar-wrap">
       <!-- Yahan src="..." mein apni image URL ya path replace karein -->
       <img 
-        src="Gautam.jpg" 
+        src="gautam.jpeg" 
         alt="Gautam Jha Profile" 
         class="avatar" 
       />
@@ -212,6 +303,10 @@
       <div class="closing-soon">&#9203; Free Access Closing Soon</div>
       <div class="limited">&#128200; Limited Seats &bull; Active Community</div>
       <div class="disclaimer">&#9888; Market investments are subject to risk</div>
+    </div>
+
+    <div class="meta-disclaimer">
+      Disclaimer: This site is not a part of the Meta website or Meta Platforms, Inc. Additionally, this site is not endorsed by Meta in any way. META and FACEBOOK are trademarks of Meta Platforms, Inc.
     </div>
   </main>
 
